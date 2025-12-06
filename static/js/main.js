@@ -234,4 +234,8 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltipEl.classList.remove('show');
         }, 2000);
     }
+
+
+    // Automatically trigger "My IP" lookup when the page opens
+    fetchIpData('');
 });
