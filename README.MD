@@ -30,7 +30,7 @@ A modern, full-stack Flask application that provides detailed geolocation data f
 ### Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/flask-ip-lookup.git
+git clone https://github.com/mahziyar-azz/flask-ip-lookup.git
 cd flask-ip-lookup
 ```
 
