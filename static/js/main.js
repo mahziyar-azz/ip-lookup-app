@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('loader');
     const errorMsg = document.getElementById('error-msg');
     const themeBtn = document.getElementById('theme-toggle');
+    const flagLoader = document.getElementById('flag-loader');
     
     let map = null;
     let marker = null;
@@ -63,7 +64,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset UI
         errorMsg.classList.add('hidden');
         resultsArea.classList.add('hidden');
+        resultsArea.classList.add('hidden');
         loader.classList.remove('hidden');
+
+        // Flag Loader Reset
+        const flagImg = document.getElementById('res-flag');
+        if(flagImg) {
+             flagImg.src = ''; 
+             flagImg.classList.add('hidden');
+        }
+        if(flagLoader) flagLoader.classList.remove('hidden');
 
         try {
             const response = await fetch('/api/lookup', {
@@ -135,9 +145,26 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Update Flag
         const flagImg = document.getElementById('res-flag');
         if (data.country_code) {
+             // Show loader, hide img initially (redundant safety)
+            flagLoader.classList.remove('hidden');
+            flagImg.classList.add('hidden');
+
             flagImg.src = `https://flagcdn.com/w80/${data.country_code.toLowerCase()}.png`;
-            flagImg.classList.remove('hidden');
+            
+            // Once loaded, swap them
+            flagImg.onload = () => {
+                flagLoader.classList.add('hidden');
+                flagImg.classList.remove('hidden');
+            };
+            
+            // Handle error case just in case
+            flagImg.onerror = () => {
+                flagLoader.classList.add('hidden');
+                flagImg.classList.add('hidden');
+            };
+
         } else {
+            flagLoader.classList.add('hidden');
             flagImg.classList.add('hidden');
         }
 

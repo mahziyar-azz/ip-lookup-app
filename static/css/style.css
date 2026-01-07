@@ -432,3 +432,28 @@ footer a { color: var(--primary-color); text-decoration: none; }
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+/* --- Flag Loader --- */
+.flag-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px; /* Prevent collapse */
+    min-height: 20px;
+}
+
+.flag-loader {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+    display: inline-block;
+}
+
+.dark-mode .flag-loader {
+    border-color: rgba(255, 255, 255, 0.1);
+    border-top-color: var(--accent-color);
+}
