@@ -85,4 +85,4 @@ Contributions, issues, and feature requests are welcome!
 
 ## 📝 License
 
-This project is open source.
+This project is open source under the MITNC-1.0 License (MIT + No Claude). See [LICENSE](LICENSE) for details.
