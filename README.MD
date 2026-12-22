@@ -1,4 +1,6 @@
 # 🌍 IP GeoLocate
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 
 A modern, full-stack Flask application that provides detailed geolocation data for any IP address. It features a responsive UI, dark/light mode, interactive maps via Leaflet.js, and copy-to-clipboard functionality.
 
